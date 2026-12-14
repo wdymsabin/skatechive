@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>the mockupicator</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/deck.css">
+</head>
+<body>
+
+  <header class="topbar">
+    
+      <a href="index.html">back to main</a>
+      <h1>the mockupicator</h1>
+      <a href="gallery.html">gallery</a>
+  </header>
+
+  <main class="app">
+
+    <section class="pane-stage" id="stagePane">
+      <div class="board-stage" id="stage" aria-label="Skateboard preview"></div>
+    </section>
+
+    <aside class="pane-controls">
+
+      <fieldset>
+        <legend>deck graphics</legend>
+
+        <label>
+          front graphic
+          <input type="file" id="frontFile" accept="image/*">
+        </label>
+        <button type="button" id="frontClear">remove front</button>
+
+        <label>
+          back graphic
+          <input type="file" id="backFile" accept="image/*">
+        </label>
+        <button type="button" id="backClear">remove back</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>background</legend>
+        <label>
+          colour
+          <input type="color" id="bgColor" value="#006EFF">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>details</legend>
+        <label>
+          title
+          <input type="text" id="title" maxlength="60" placeholder="Untitled deck">
+        </label>
+        <label>
+          your name
+          <input type="text" id="author" maxlength="40" placeholder="Anonymous">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>actions</legend>
+        <button type="button" id="flipBtn">flip deck</button>
+        <button type="button" id="pngBtn">save as png</button>
+        <button type="button" id="postBtn">post it</button>
+      </fieldset>
+
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+    </aside>
+
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/deck.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>
