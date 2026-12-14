@@ -1,0 +1,100 @@
+/* ------------------------------------------------------------------
+   deck.css — the 3D skateboard deck component.
+   Only what the 3D needs: size, stacking, rotation. No decoration.
+   ------------------------------------------------------------------ */
+
+.board-stage {
+  perspective: 1400px;
+  perspective-origin: 50% 42%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  container-type: size; /* lets the deck size itself from the space it has */
+}
+
+.board {
+  /* Size is derived: a real deck is ~3.87:1, so width follows height. */
+  --deck-h: clamp(200px, 54vh, 620px);
+  --deck-w: calc(var(--deck-h) * 0.2585);
+  --deck-r: calc(var(--deck-w) * 0.34);
+  --thick: calc(var(--deck-w) * 0.075);
+  --rx: -10deg;
+  --ry: -24deg;
+
+  position: relative;
+  width: var(--deck-w);
+  height: var(--deck-h);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.25, 1);
+  touch-action: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.board.is-dragging {
+  transition: none;
+  cursor: grabbing;
+}
+
+.board.is-static {
+  cursor: default;
+}
+
+/* When the browser can measure the stage, fill it instead of guessing with vh.
+   340cqw keeps the width inside the stage; 86cqh leaves room for the tilt. */
+@supports (container-type: size) {
+  .board {
+    --deck-h: min(86cqh, 340cqw);
+  }
+}
+
+/* Extruded ply layers: identical silhouettes stacked along Z.
+   With perspective this reads as a solid slab, and needs no geometry. */
+.deck-layer,
+.deck-face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--deck-r);
+}
+
+.deck-layer {
+  background: #d9c49c;
+}
+
+.deck-face {
+  overflow: hidden;
+  background: #ececec;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.deck-face--top {
+  transform: translateZ(calc(var(--thick) * 0.5 + 0.7px));
+}
+
+.deck-face--bottom {
+  transform: translateZ(calc(var(--thick) * -0.5 - 0.7px)) rotateY(180deg);
+  background: #e2e2e2;
+}
+
+.deck-face img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* image fills the whole deck face */
+  pointer-events: none;
+}
+
+.deck-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: #9a9a9a;
+  pointer-events: none;
+}
